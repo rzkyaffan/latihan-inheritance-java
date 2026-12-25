@@ -35,30 +35,63 @@ public class Main {
                 case 1:
                     System.out.println();
                     System.out.println("==== DAFTAR KENDARAAN ==== ");
-                    for (int i = 0; i < mobil.length; i++) {
-                        mobil[i].tampilkanStatusKendaraan();
-                    };
-                    for (int i = 0; i < motor.length; i++) {
-                        motor[i].tampilkanStatusKendaraan();
-                    };
+                    for (Mobil m : mobil) {
+                        m.tampilkanStatusKendaraan();
+                    }
+                    for (Motor t : motor) {
+                        t.tampilkanStatusKendaraan();
+                    }
                     break;
 
-                case 2: 
-                String kodeKendaraan, sopir;
-                int lamaSewa;
-                in.nextLine();
-                System.out.println("FORM PENYEWAAN MOBIL");
-                System.out.print("Kode kendaraan: ");
-                kodeKendaraan = in.nextLine();
-                System.out.println("Lama Sewa: ");
-                lamaSewa = in.nextInt();
-                in.nextLine();
-                System.out.println("Include Sopir? (Y/n): ");
-                sopir = in.nextLine();
-                ;
-            
+                case 2:
+                    String kodeKendaraan, sopir;
+                    int lamaSewa;
+                    in.nextLine();
+                    System.out.println("FORM PENYEWAAN MOBIL");
+                    System.out.print("Kode kendaraan: ");
+                    kodeKendaraan = in.nextLine();
 
-                break;
+                    Mobil mobilDipilih = null;
+                    for (int i = 0; i < mobil.length; i++) {
+                        if (mobil[i].getKode().equalsIgnoreCase(kodeKendaraan)) {
+                            mobilDipilih = mobil[i];
+                            break;
+                        }
+                    }
+                    if (mobilDipilih == null) {
+                        System.out.println("Mobil dengan kode" + kodeKendaraan + " tidak ditemukan");
+                    } else if (!mobilDipilih.isTersedia()) {
+                        System.out.println("Maaf, mobil tersebut sedang tidak tersedia");
+                    } else {
+                        System.out.print("Lama Sewa: ");
+                        lamaSewa = in.nextInt();
+                        in.nextLine();
+                        System.out.print("Include Sopir? (Y/n): ");
+                        sopir = in.nextLine();
+                        boolean pakaiSopir = sopir.equalsIgnoreCase("Y");
+
+                        double biayaDasarMobil = mobilDipilih.hitungBiayaDasar(lamaSewa);
+                        double diskonMobil = mobilDipilih.hitungDiskon(lamaSewa);
+                        double totalBiayaMobil = mobilDipilih.hitungTotalMobil(lamaSewa, pakaiSopir);
+
+                        System.out.println("=========================================");
+                        System.out.println("               STRUK PESANAN             ");
+                        System.out.println("=========================================");
+                        System.out.println("Merk Mobil  : " + mobilDipilih.getMerek() + "(" + mobilDipilih.getKode() + ")");
+                        System.out.println("Lama Sewa   : " + biayaDasarMobil);
+                        System.out.println("Pakai Sopir : " + (pakaiSopir? "Ya" : "Tidak"));
+                        System.out.println("Biaya Dasar : Rp" + biayaDasarMobil);
+                        System.out.println("Diskon      : Rp" + diskonMobil);
+                        System.out.println("Total Bayar : Rp" + totalBiayaMobil);
+                        
+                        mobilDipilih.setTersedia(false);
+                        System.out.println("Sewa berhasil! Status mobil telah diubah!");
+                        System.out.println("=========================================");
+
+                        System.out.println();
+                    }
+
+                    break;
             }
 
         } while (userChoice != 0);

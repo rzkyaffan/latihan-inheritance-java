@@ -4,7 +4,7 @@ public class Kendaraan {
     private String kode;
     private String merek;
     private double tarifPerHari;
-    private boolean tersedia;
+    private boolean tersedia = true;
 
     Kendaraan(String kode, String merek, double tarifPerHari){
         this.kode = kode;
@@ -55,6 +55,13 @@ public class Kendaraan {
         } else {
             return tarifPerHari * 0.1;
         }
+    }
+
+    public void tampilkanStatusKendaraan(){
+        System.out.println("Kode Kendaraan: " +this.kode);
+        System.out.println("Merek Kendaraan: " +this.merek);
+        System.out.println("Status Kendaraan: " + (isTersedia() ? "Tersedia" : "Disewa"));
+        System.out.println();
     }
 
 }

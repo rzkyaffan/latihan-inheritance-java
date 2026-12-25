@@ -20,4 +20,10 @@ public class Mobil extends Kendaraan {
             return total;
         }
     }
+
+    @Override 
+    public void tampilkanStatusKendaraan(){
+        System.out.println("Jenis Kendaraan: Mobil");
+        super.tampilkanStatusKendaraan();
+    }
 }
